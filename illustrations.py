@@ -352,6 +352,13 @@ def _draw_tunnel_scene(
     canvas.draw_circle(x0 + w * 0.22, road_y + 12, 4.5, (226, 46, 46), alpha=0.92)
     canvas.draw_circle(x0 + w * 0.25, road_y + 12, 4.5, (42, 128, 232), alpha=0.92)
 
+    # Subtle top-left editorial scene tag
+    canvas.fill_rounded_rect(x0 + 8, y0 + 7, x0 + 108, y0 + 22, 2.5, (32, 38, 44), alpha=0.78)
+    font.draw_text(
+        canvas, x0 + 58, y0 + 17.5, "FUJIAN TUNNEL", 7.8,
+        (246, 242, 234), weight=0.135, tracking=0.04, align="center", clip=clip, record=False,
+    )
+
 
 def _draw_bitcoin_chart(
     canvas: Canvas, font: FontEngine, x0: int, y0: int, x1: int, y1: int

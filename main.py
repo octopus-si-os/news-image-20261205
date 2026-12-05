@@ -90,13 +90,13 @@ def draw_masthead(canvas: Canvas, font: FontEngine) -> None:
     # Flanking horizontal rules + gold diamond accents around date banner text
     date_text = EDITION["date_banner"]
     dw = font.measure_text(date_text, 24.0, tracking=0.07)
-    canvas.fill_rect(24, 91, cx - dw * 0.5 - 26, 93, (246, 198, 198), alpha=0.72)
-    canvas.fill_rect(cx + dw * 0.5 + 26, 91, WIDTH - 24, 93, (246, 198, 198), alpha=0.72)
+    canvas.fill_rect(24, 89, cx - dw * 0.5 - 26, 91, (246, 198, 198), alpha=0.72)
+    canvas.fill_rect(cx + dw * 0.5 + 26, 89, WIDTH - 24, 91, (246, 198, 198), alpha=0.72)
     for dx in (cx - dw * 0.5 - 16, cx + dw * 0.5 + 16):
-        canvas.fill_polygon_aa([(dx, 87), (dx + 5, 92), (dx, 97), (dx - 5, 92)], GOLD, alpha=0.95)
+        canvas.fill_polygon_aa([(dx, 85), (dx + 5, 90), (dx, 95), (dx - 5, 90)], GOLD, alpha=0.95)
 
     font.draw_text(
-        canvas, cx, 103.5, date_text, 24.0,
+        canvas, cx, 101.0, date_text, 24.0,
         (255, 255, 255), weight=0.16, style="sans", tracking=0.07, align="center",
     )
 

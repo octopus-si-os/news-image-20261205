@@ -655,27 +655,46 @@ class Canvas:
         for y in range(h):
             row_start = y * stride
             row = buf[row_start : row_start + stride]
-            # Use PNG filter type 2 (Up) or 1 (Sub) — pick lower absolute residual per scanline
-            sub_arr = bytearray(stride)
-            up_arr = bytearray(stride)
-            sub_score = 0
-            up_score = 0
-            for i in range(stride):
-                cur = row[i]
-                left = row[i - 3] if i >= 3 else 0
-                up = prev_row[i]
-                ds = (cur - left) & 0xFF
-                du = (cur - up) & 0xFF
-                sub_arr[i] = ds
-                up_arr[i] = du
-                sub_score += ds if ds < 128 else 256 - ds
-                up_score += du if du < 128 else 256 - du
-            if up_score <= sub_score:
+            if row == prev_row:
+                # Identical scanline -> Up filter produces all zeros (maximal deflate compression)
                 raw_rows.append(2)
-                raw_rows.extend(up_arr)
+                raw_rows.extend(bytes(stride))
             else:
-                raw_rows.append(1)
-                raw_rows.extend(sub_arr)
+                # Pick lower absolute residual among Sub (1), Up (2), and Paeth (4)
+                sub_arr = bytearray(stride)
+                up_arr = bytearray(stride)
+                paeth_arr = bytearray(stride)
+                sub_score = 0
+                up_score = 0
+                paeth_score = 0
+                for i in range(stride):
+                    cur = row[i]
+                    a = row[i - 3] if i >= 3 else 0
+                    b = prev_row[i]
+                    c = prev_row[i - 3] if i >= 3 else 0
+                    ds = (cur - a) & 0xFF
+                    du = (cur - b) & 0xFF
+                    p = a + b - c
+                    pa = p - a if p >= a else a - p
+                    pb = p - b if p >= b else b - p
+                    pc = p - c if p >= c else c - p
+                    pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                    dp = (cur - pr) & 0xFF
+                    sub_arr[i] = ds
+                    up_arr[i] = du
+                    paeth_arr[i] = dp
+                    sub_score += ds if ds < 128 else 256 - ds
+                    up_score += du if du < 128 else 256 - du
+                    paeth_score += dp if dp < 128 else 256 - dp
+                if paeth_score <= up_score and paeth_score <= sub_score:
+                    raw_rows.append(4)
+                    raw_rows.extend(paeth_arr)
+                elif up_score <= sub_score:
+                    raw_rows.append(2)
+                    raw_rows.extend(up_arr)
+                else:
+                    raw_rows.append(1)
+                    raw_rows.extend(sub_arr)
             prev_row = row
 
         compressed = zlib.compress(bytes(raw_rows), level=compress_level)

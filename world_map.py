@@ -232,12 +232,16 @@ def draw_world_map_card(
         ("science", "SPACE & SPORT"),
     ]
     ly = y1 - 14.0
-    lx = x0 + 14.0
+    lx = x0 + 12.0
     for cat_key, short_lbl in legend_items:
         col = CATEGORIES[cat_key]["color"]
-        canvas.draw_circle(lx + 4.0, ly, 4.2, col)
+        canvas.draw_circle(lx + 4.0, ly, 4.0, col)
         font.draw_text(
-            canvas, lx + 12.0, ly + 3.2, short_lbl, 8.6,
-            (48, 56, 68), weight=0.125, tracking=0.04,
+            canvas, lx + 11.0, ly + 3.2, short_lbl, 8.3,
+            (48, 56, 68), weight=0.13, tracking=0.035,
         )
-        lx += font.measure_text(short_lbl, 8.6, 0.04) + 27.0
+        lx += font.measure_text(short_lbl, 8.3, 0.035) + 23.0
+    font.draw_text(
+        canvas, x1 - 12.0, ly + 3.2, "PINS 1-11 = CARDS", 8.0,
+        (114, 122, 132), weight=0.12, tracking=0.03, align="right",
+    )
