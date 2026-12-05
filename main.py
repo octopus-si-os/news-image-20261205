@@ -9,7 +9,12 @@ with zero external packages and writes a crisp 1024x1024 PNG to `/output/entry.p
 import json
 import os
 import struct
+import sys
 import zlib
+
+_BOT_DIR = os.path.dirname(os.path.abspath(__file__))
+if _BOT_DIR not in sys.path:
+    sys.path.insert(0, _BOT_DIR)
 
 from canvas import Canvas
 from typography import FontEngine
@@ -357,7 +362,8 @@ def verify_png_integrity(data: bytes) -> None:
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
+    if not os.path.isdir(out_dir):
+        os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.png")
 
     canvas, png_bytes = render_poster()
@@ -365,6 +371,7 @@ def main() -> None:
 
     with open(out_path, "wb") as f:
         f.write(png_bytes)
+    os.chmod(out_path, 0o644)
 
     qa_bbox_path = os.environ.get("MAKEFUN_QA_BBOX_OUT")
     if qa_bbox_path:
