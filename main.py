@@ -46,43 +46,58 @@ def draw_masthead(canvas: Canvas, font: FontEngine) -> None:
     # Subtle brass hairline above date banner
     canvas.fill_rect(0, 70, WIDTH, 72, GOLD)
 
-    # Masthead title (left)
+    # Left edition badge
+    lx0, ly0, lx1, ly1 = 20, 16, 212, 58
+    canvas.fill_rounded_rect(lx0, ly0, lx1, ly1, 4.0, (28, 42, 60))
+    canvas.stroke_rounded_rect(lx0, ly0, lx1, ly1, 4.0, GOLD, thickness=1.0, alpha=0.80)
     font.draw_text(
-        canvas, 22, 46, EDITION["masthead"], 31.0,
-        (252, 250, 246), weight=0.145, style="serif", tracking=0.055,
+        canvas, (lx0 + lx1) * 0.5, ly0 + 18, "18:00 UTC EDITION", 9.6,
+        GOLD, weight=0.14, tracking=0.06, align="center",
     )
     font.draw_text(
-        canvas, 24, 62, EDITION["subline"], 9.5,
-        (194, 204, 218), weight=0.115, tracking=0.06,
+        canvas, (lx0 + lx1) * 0.5, ly0 + 34, "ALL 6 CONTINENTS", 9.2,
+        (232, 236, 242), weight=0.125, tracking=0.05, align="center",
+    )
+
+    # Centered iconic editorial masthead title
+    cx = WIDTH * 0.5
+    font.draw_text(
+        canvas, cx, 45, EDITION["masthead"], 34.0,
+        (254, 252, 248), weight=0.15, style="serif", tracking=0.065, align="center",
+    )
+    font.draw_text(
+        canvas, cx, 61.5, "VERIFIED GLOBAL NEWS BRIEFING  *  DAILY VISUAL DIGEST", 9.2,
+        (198, 208, 222), weight=0.115, tracking=0.065, align="center",
     )
 
     # Right edition callout badge inside masthead
-    bx0, by0, bx1, by1 = 790, 17, 1002, 57
+    bx0, by0, bx1, by1 = 812, 16, 1004, 58
     canvas.fill_rounded_rect(bx0, by0, bx1, by1, 4.0, (28, 42, 60))
-    canvas.stroke_rounded_rect(bx0, by0, bx1, by1, 4.0, GOLD, thickness=1.0, alpha=0.85)
+    canvas.stroke_rounded_rect(bx0, by0, bx1, by1, 4.0, GOLD, thickness=1.0, alpha=0.80)
     font.draw_text(
-        canvas, (bx0 + bx1) * 0.5, by0 + 18, "GLOBAL FRONT PAGE", 10.0,
-        GOLD, weight=0.14, tracking=0.07, align="center",
+        canvas, (bx0 + bx1) * 0.5, by0 + 18, "GLOBAL FRONT PAGE", 9.6,
+        GOLD, weight=0.14, tracking=0.06, align="center",
     )
     font.draw_text(
-        canvas, (bx0 + bx1) * 0.5, by0 + 33, EDITION["footer_right"], 9.2,
-        (232, 236, 242), weight=0.12, tracking=0.04, align="center",
+        canvas, (bx0 + bx1) * 0.5, by0 + 34, "11 VERIFIED STORIES", 9.2,
+        (232, 236, 242), weight=0.125, tracking=0.05, align="center",
     )
 
     # Prominent full-width crimson date banner (clearly legible even at 300px!)
-    canvas.fill_vgradient_rect(0, 72, WIDTH, 110, (190, 36, 44), (164, 28, 36))
-    canvas.fill_rect(0, 109, WIDTH, 111, (118, 20, 26))
+    canvas.fill_vgradient_rect(0, 72, WIDTH, 112, (192, 36, 44), (162, 26, 34))
+    canvas.fill_rect(0, 110, WIDTH, 112, (114, 18, 24))
 
-    # Flanking horizontal rules around date banner text
+    # Flanking horizontal rules + gold diamond accents around date banner text
     date_text = EDITION["date_banner"]
-    dw = font.measure_text(date_text, 22.0, tracking=0.07)
-    cx = WIDTH * 0.5
-    canvas.fill_rect(24, 90, cx - dw * 0.5 - 20, 92, (242, 186, 188), alpha=0.65)
-    canvas.fill_rect(cx + dw * 0.5 + 20, 90, WIDTH - 24, 92, (242, 186, 188), alpha=0.65)
+    dw = font.measure_text(date_text, 24.0, tracking=0.07)
+    canvas.fill_rect(24, 91, cx - dw * 0.5 - 26, 93, (246, 198, 198), alpha=0.72)
+    canvas.fill_rect(cx + dw * 0.5 + 26, 91, WIDTH - 24, 93, (246, 198, 198), alpha=0.72)
+    for dx in (cx - dw * 0.5 - 16, cx + dw * 0.5 + 16):
+        canvas.fill_polygon_aa([(dx, 87), (dx + 5, 92), (dx, 97), (dx - 5, 92)], GOLD, alpha=0.95)
 
     font.draw_text(
-        canvas, cx, 99.5, date_text, 22.0,
-        (255, 255, 255), weight=0.155, style="sans", tracking=0.07, align="center",
+        canvas, cx, 103.5, date_text, 24.0,
+        (255, 255, 255), weight=0.16, style="sans", tracking=0.07, align="center",
     )
 
 
@@ -125,15 +140,15 @@ def draw_lead_card(
 
     # Headline
     next_y = font.draw_wrapped(
-        canvas, tx0, y0 + 30, tw, story["headline"], 14.6,
-        HEADLINE_INK, weight=0.145, style="serif", line_height=1.24, tracking=0.025,
+        canvas, tx0, y0 + 29, tw, story["headline"], 15.2,
+        HEADLINE_INK, weight=0.15, style="serif", line_height=1.22, tracking=0.024,
         max_lines=2, clip=clip,
     )
 
     # Deck copy
     font.draw_wrapped(
-        canvas, tx0, next_y + 4, tw, story["deck"], 10.0,
-        BODY_INK, weight=0.11, style="sans", line_height=1.34, tracking=0.02,
+        canvas, tx0, next_y + 4, tw, story["deck"], 10.2,
+        BODY_INK, weight=0.115, style="sans", line_height=1.34, tracking=0.018,
         max_lines=4, clip=clip,
     )
 
@@ -182,22 +197,22 @@ def draw_feature_card(
     )
 
     # Editorial illustration / data graphic
-    draw_feature_scene(canvas, font, story["scene"], x0 + 10, y0 + 34, x1 - 10, y0 + 150)
+    draw_feature_scene(canvas, font, story["scene"], x0 + 10, y0 + 34, x1 - 10, y0 + 170)
 
     # Text block below illustration
     tx0 = x0 + 12
     tw = (x1 - 12) - tx0
-    clip = (x0 + 6, y0 + 152, x1 - 6, y1 - 4)
+    clip = (x0 + 6, y0 + 172, x1 - 6, y1 - 4)
 
     next_y = font.draw_wrapped(
-        canvas, tx0, y0 + 158, tw, story["headline"], 15.2,
-        HEADLINE_INK, weight=0.145, style="serif", line_height=1.24, tracking=0.025,
+        canvas, tx0, y0 + 178, tw, story["headline"], 16.4,
+        HEADLINE_INK, weight=0.15, style="serif", line_height=1.22, tracking=0.022,
         max_lines=2, clip=clip,
     )
 
     font.draw_wrapped(
-        canvas, tx0, next_y + 5, tw, story["deck"], 10.4,
-        BODY_INK, weight=0.11, style="sans", line_height=1.36, tracking=0.02,
+        canvas, tx0, next_y + 6, tw, story["deck"], 11.4,
+        BODY_INK, weight=0.115, style="sans", line_height=1.38, tracking=0.018,
         max_lines=4, clip=clip,
     )
 
@@ -239,22 +254,22 @@ def draw_breadth_card(
     )
 
     # Bespoke vignette banner
-    draw_breadth_vignette(canvas, font, story["icon"], x0 + 10, y0 + 30, x1 - 10, y0 + 88)
+    draw_breadth_vignette(canvas, font, story["icon"], x0 + 10, y0 + 30, x1 - 10, y0 + 96)
 
     # Headline & deck
     tx0 = x0 + 10
     tw = (x1 - 10) - tx0
-    clip = (x0 + 6, y0 + 90, x1 - 6, y1 - 4)
+    clip = (x0 + 6, y0 + 98, x1 - 6, y1 - 4)
 
     next_y = font.draw_wrapped(
-        canvas, tx0, y0 + 95, tw, story["headline"], 13.0,
-        HEADLINE_INK, weight=0.145, style="serif", line_height=1.24, tracking=0.02,
+        canvas, tx0, y0 + 103, tw, story["headline"], 13.8,
+        HEADLINE_INK, weight=0.15, style="serif", line_height=1.22, tracking=0.018,
         max_lines=2, clip=clip,
     )
 
     font.draw_wrapped(
-        canvas, tx0, next_y + 4, tw, story["deck"], 9.6,
-        BODY_INK, weight=0.11, style="sans", line_height=1.34, tracking=0.018,
+        canvas, tx0, next_y + 5, tw, story["deck"], 10.3,
+        BODY_INK, weight=0.115, style="sans", line_height=1.35, tracking=0.016,
         max_lines=4, clip=clip,
     )
 

@@ -207,27 +207,30 @@ def _draw_ukraine_scene(
     # Incoming missile arcs from upper right
     arc1 = [
         (x1 - 10, y0 + 10), (x0 + w * 0.76, y0 + 22),
-        (x0 + w * 0.58, y0 + 40), (x0 + w * 0.44, y0 + 62),
+        (x0 + w * 0.58, y0 + 38), (x0 + w * 0.44, y0 + 58),
     ]
     arc2 = [
-        (x1 - 2, y0 + 28), (x0 + w * 0.80, y0 + 40), (x0 + w * 0.66, y0 + 56),
+        (x1 - 2, y0 + 26), (x0 + w * 0.80, y0 + 39), (x0 + w * 0.66, y0 + 64),
     ]
-    canvas.draw_polyline_aa(arc1, (228, 74, 62), thickness=1.9, alpha=0.92, clip=clip)
-    canvas.draw_polyline_aa(arc2, (236, 118, 66), thickness=1.5, alpha=0.82, clip=clip)
+    canvas.draw_polyline_aa(arc1, (246, 92, 74), thickness=2.4, alpha=0.96, clip=clip)
+    canvas.draw_polyline_aa(arc2, (252, 138, 76), thickness=1.9, alpha=0.90, clip=clip)
 
     # Air defense interceptor trail from left skyline
     def_arc = [
-        (x0 + w * 0.22, y0 + h * 0.74), (x0 + w * 0.34, y0 + h * 0.52), (x0 + w * 0.44, y0 + 62)
+        (x0 + w * 0.22, y0 + h * 0.74), (x0 + w * 0.34, y0 + h * 0.50), (x0 + w * 0.44, y0 + 58)
     ]
-    canvas.draw_polyline_aa(def_arc, (112, 206, 248), thickness=1.4, alpha=0.85, clip=clip)
+    canvas.draw_polyline_aa(def_arc, (124, 218, 255), thickness=1.8, alpha=0.92, clip=clip)
 
     # Intercept burst star
-    bx, by = x0 + w * 0.44, y0 + 62
-    canvas.draw_circle(bx, by, 13.0, (252, 186, 78), alpha=0.25)
-    canvas.draw_circle(bx, by, 6.0, (255, 224, 132), alpha=0.85)
+    bx, by = x0 + w * 0.44, y0 + 58
+    canvas.draw_circle(bx, by, 16.0, (252, 186, 78), alpha=0.28)
+    canvas.draw_circle(bx, by, 7.2, (255, 230, 142), alpha=0.92)
     for ang in range(0, 360, 45):
         rad = math.radians(ang)
-        canvas.draw_line_aa(bx, by, bx + math.cos(rad) * 11, by + math.sin(rad) * 11, (255, 238, 184), 1.1, alpha=0.9, clip=clip)
+        canvas.draw_line_aa(bx, by, bx + math.cos(rad) * 13, by + math.sin(rad) * 13, (255, 244, 198), 1.3, alpha=0.95, clip=clip)
+
+    # Subtle skyline legend tag
+    font.draw_text(canvas, x0 + 30, y0 + 16.5, "KYIV & DNIEPER DAM", 7.8, (226, 234, 246), weight=0.13, tracking=0.04, clip=clip, record=False)
 
     # River & hydroelectric dam on right half
     water_y = y0 + int(h * 0.78)
@@ -408,6 +411,13 @@ def _draw_bitcoin_chart(
     canvas.draw_polyline_aa(pts[:-1], (26, 78, 138), thickness=2.2, alpha=1.0, clip=clip)
     canvas.draw_polyline_aa(pts[-2:], (196, 36, 44), thickness=2.6, alpha=1.0, clip=clip)
 
+    # Start point marker & subtle weekly ticks
+    sx0, sy0 = pts[0]
+    canvas.draw_circle(sx0, sy0, 3.2, (26, 78, 138))
+    for frac in (0.25, 0.50, 0.75):
+        tx = gx0 + frac * gw
+        canvas.draw_line_aa(tx, gy1 - 3, tx, gy1 + 2, (148, 144, 136), thickness=0.9, clip=clip)
+
     # Terminal point marker
     ex, ey = pts[-1]
     canvas.draw_circle(ex, ey, 4.8, (255, 255, 255))
@@ -419,13 +429,17 @@ def _draw_bitcoin_chart(
         (26, 78, 138), weight=0.14, tracking=0.04, clip=clip, record=False,
     )
     badge_x1 = gx1 - 2
-    badge_x0 = badge_x1 - 54
-    badge_y0 = y0 + 22
-    badge_y1 = badge_y0 + 17
-    canvas.fill_rounded_rect(badge_x0, badge_y0, badge_x1, badge_y1, 3.0, (192, 36, 44))
+    badge_x0 = badge_x1 - 62
+    badge_y0 = y0 + 20
+    badge_y1 = badge_y0 + 20
+    canvas.fill_rounded_rect(badge_x0, badge_y0, badge_x1, badge_y1, 3.5, (192, 36, 44))
     font.draw_text(
-        canvas, (badge_x0 + badge_x1) * 0.5, badge_y0 + 12.2, "-13.8%", 9.8,
-        (255, 255, 255), weight=0.15, tracking=0.03, align="center", clip=clip, record=False,
+        canvas, (badge_x0 + badge_x1) * 0.5, badge_y0 + 14.2, "-13.8%", 10.6,
+        (255, 255, 255), weight=0.155, tracking=0.03, align="center", clip=clip, record=False,
+    )
+    font.draw_text(
+        canvas, badge_x1 - 1, badge_y1 + 11, "HALVED IN 30D", 7.4,
+        (162, 38, 44), weight=0.135, tracking=0.03, align="right", clip=clip, record=False,
     )
 
     # X-axis baseline & date labels

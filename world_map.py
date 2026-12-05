@@ -136,10 +136,14 @@ def draw_world_map_card(
     # Lat/lon graticule
     grid_color = (182, 202, 216)
     eq_color = (162, 185, 202)
-    for lat in (-30, 0, 30, 60):
+    for lat, ltag in ((60, "60N"), (30, "30N"), (0, "EQ"), (-30, "30S")):
         _, gy = project(0, lat, mx0, my0, mw, mh)
         c = eq_color if lat == 0 else grid_color
         canvas.draw_line_aa(mx0, gy, mx1, gy, c, thickness=0.9 if lat == 0 else 0.65, alpha=0.85, clip=clip)
+        font.draw_text(
+            canvas, mx0 + 4, gy - 2.5, ltag, 7.0, (112, 136, 156),
+            weight=0.11, tracking=0.04, clip=clip, record=False,
+        )
     for lon in (-120, -60, 0, 60, 120):
         gx, _ = project(lon, 0, mx0, my0, mw, mh)
         canvas.draw_line_aa(gx, my0, gx, my1, grid_color, thickness=0.65, alpha=0.75, clip=clip)
@@ -159,13 +163,6 @@ def draw_world_map_card(
         pts = [project(lon, lat, mx0, my0, mw, mh) for lon, lat in poly]
         canvas.fill_polygon_aa(pts, land_fill, alpha=1.0, clip=clip, samples=4)
         canvas.draw_polyline_aa(pts, coast_color, thickness=0.85, alpha=0.85, closed=True, clip=clip)
-
-    # Subtle ocean compass / equator tag
-    _, eq_y = project(0, 0, mx0, my0, mw, mh)
-    font.draw_text(
-        canvas, mx0 + 5, eq_y - 3, "EQ", 7.5, (118, 142, 160),
-        weight=0.11, tracking=0.05, clip=clip, record=False,
-    )
 
     # Compute pin coordinates and smart label boxes
     pin_coords: list[tuple[dict, float, float]] = []
@@ -200,6 +197,7 @@ def draw_world_map_card(
     # Draw callout pills & text
     for pin, px, py, lx0, ly0, lx1, ly1, label in placed_pills:
         accent = CATEGORIES[pin["cat"]]["color"]
+        canvas.record_box("map_pill", lx0, ly0, lx1, ly1, f"#{pin['num']} {label}")
         canvas.fill_rounded_rect(lx0, ly0, lx1, ly1, 3.0, (253, 251, 247), alpha=0.94)
         canvas.stroke_rounded_rect(lx0, ly0, lx1, ly1, 3.0, accent, thickness=0.95, alpha=0.85)
         font.draw_text(
@@ -208,12 +206,15 @@ def draw_world_map_card(
         )
 
     # Draw pins on top
+    pin_halo_r = 7.6
+    pin_core_r = 6.2
     for pin, px, py in pin_coords:
         accent = CATEGORIES[pin["cat"]]["color"]
-        canvas.draw_circle(px, py, 8.2, (255, 255, 255), alpha=0.95)
-        canvas.draw_circle(px, py, 6.7, accent, alpha=1.0)
+        canvas.record_box("map_pin", px - pin_halo_r, py - pin_halo_r, px + pin_halo_r, py + pin_halo_r, f"#{pin['num']} {pin['label']}")
+        canvas.draw_circle(px, py, pin_halo_r, (255, 255, 255), alpha=0.96)
+        canvas.draw_circle(px, py, pin_core_r, accent, alpha=1.0)
         num_str = str(pin["num"])
-        nsize = 7.6 if len(num_str) == 2 else 8.4
+        nsize = 7.2 if len(num_str) == 2 else 8.0
         font.draw_text(
             canvas, px, py + nsize * 0.36, num_str, nsize,
             (255, 255, 255), weight=0.15, tracking=0.0, align="center", clip=clip, record=False,

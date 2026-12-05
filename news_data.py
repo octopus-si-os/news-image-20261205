@@ -24,13 +24,13 @@ CATEGORIES = {
 
 # Numbered map pins (lon, lat) in degrees, ordered clearly across the globe
 MAP_PINS = [
-    {"num": 1, "lon": 55.8, "lat": 26.2, "label": "Hormuz & Doha", "cat": "security", "dx": -92, "dy": -22},
-    {"num": 2, "lon": 62.1, "lat": 29.1, "label": "Reko Diq", "cat": "security", "dx": 14, "dy": -14},
+    {"num": 1, "lon": 51.5, "lat": 25.3, "label": "Hormuz & Doha", "cat": "security", "dx": -94, "dy": 14},
+    {"num": 2, "lon": 65.5, "lat": 29.5, "label": "Reko Diq", "cat": "security", "dx": 13, "dy": -14},
     {"num": 3, "lon": 30.5, "lat": 50.4, "label": "Kyiv & Dam", "cat": "security", "dx": -18, "dy": -24},
     {"num": 4, "lon": 118.2, "lat": 26.1, "label": "Fujian", "cat": "disaster", "dx": 14, "dy": -8},
     {"num": 5, "lon": -74.0, "lat": 40.7, "label": "BTC <$41K", "cat": "economy", "dx": 14, "dy": -12},
     {"num": 6, "lon": -16.6, "lat": 13.4, "label": "Gambia", "cat": "politics", "dx": -68, "dy": 8},
-    {"num": 7, "lon": 8.9, "lat": 9.2, "label": "Nigeria", "cat": "security", "dx": 14, "dy": 10},
+    {"num": 7, "lon": 8.9, "lat": 9.2, "label": "Nigeria", "cat": "security", "dx": 13, "dy": 11},
     {"num": 8, "lon": -97.8, "lat": 31.1, "label": "Fort Hood", "cat": "politics", "dx": -80, "dy": -16},
     {"num": 9, "lon": -82.4, "lat": 23.1, "label": "Havana", "cat": "politics", "dx": -66, "dy": 12},
     {"num": 10, "lon": -47.9, "lat": -15.8, "label": "Brasilia", "cat": "politics", "dx": 14, "dy": 4},
